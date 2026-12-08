@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Volviendo al estudio…</title>
+<link rel="stylesheet" href="estilo.css">
+<script>
+// Puente de Facebook Login (estudio de Chris J. Hernández, 08/12/2026).
+// Facebook solo vuelve a dominios de la app; esta página reenvía los parámetros de la vuelta
+// (code, state o error) al programa local del estudio en este mismo ordenador. No guarda nada,
+// no lo enseña y no hace ninguna petición a otro sitio.
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.has("state") && (q.has("code") || q.has("error"))) {
+    var limpio = new URLSearchParams();
+    ["code", "state", "error", "error_reason", "error_description"].forEach(function (k) {
+      if (q.has(k)) limpio.set(k, q.get(k));
+    });
+    history.replaceState(null, "", location.pathname);  // el código no queda en la barra ni en el historial de esta página
+    location.replace("http://localhost:8791/?" + limpio.toString());
+  }
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <h1>Volviendo al estudio…</h1>
+  <p>Si esta página no cambia sola en unos segundos, ciérrala y vuelve a intentarlo desde el estudio.</p>
+</div>
+</body>
+</html>
